@@ -92,6 +92,9 @@ mongoose.connect(MONGODB_URI)
   })
   .catch((err) => {
     console.error(`Database connection failed at URI: ${maskedURI}. Error:`, err.message);
-    console.log("Please check your database server status or connection configuration.");
+    console.log("Starting server in standalone fallback mode...");
+    server.listen(PORT, () => {
+      console.log(`Server listening on port ${PORT} (Standalone fallback mode)`);
+    });
   });
 

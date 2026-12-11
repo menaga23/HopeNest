@@ -80,70 +80,72 @@ const seedDatabase = async () => {
 
     // 2. Create Orphanages
     console.log("Seeding orphanages...");
-    const sunshineHaven = new Orphanage({
-      name: "Sunshine Haven",
-      description: "Sunshine Haven provides shelter, education, and emotional rehabilitation to orphaned and abandoned children. Founded in 2012, we aim to build a warm and supportive home environment.",
-      address: "Sunshine Lane, Carter Road, Bandra West",
+    const snehasadan = new Orphanage({
+      name: "Snehasadan (Home for Homeless Children)",
+      description: "Founded in 1962, Snehasadan runs 15 family-style community homes across Mumbai, sheltering, educating, and rehabilitating orphaned, abandoned, and runaway street children.",
+      address: "Holy Family Church Compound, Chakala, Andheri East",
       city: "Mumbai",
-      location: { lat: 19.0664, lng: 72.8252 },
+      location: { lat: 19.1171, lng: 72.8617 },
       photos: [
-        "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800",
+        "https://images.unsplash.com/photo-1576267423445-b2e0074d68a4?w=800",
         "https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=800"
       ],
       needs: [
-        { item: "Basmati Rice", quantity: "150 kg", priority: "high" },
-        { item: "Woolen Blankets", quantity: "40 units", priority: "high" },
-        { item: "Storybooks & Notebooks", quantity: "60 sets", priority: "medium" },
-        { item: "Cricket kit & Footballs", quantity: "5 kits", priority: "low" }
+        { item: "Basmati Rice & Dal", quantity: "150 kg", priority: "high" },
+        { item: "School Uniforms & Shoes", quantity: "50 pairs", priority: "high" },
+        { item: "Science Textbooks", quantity: "40 sets", priority: "medium" },
+        { item: "Sports Kit & Footballs", quantity: "5 kits", priority: "low" }
       ],
-      capacity: 60,
-      currentChildren: 2,
+      capacity: 300,
+      currentChildren: 245,
       adminId: admin1._id,
       isApproved: true,
-      contact: { phone: "+91 22 2640 1234", email: "sunshine@hopenest.org" }
+      contact: { phone: "+91 22 2832 0716", email: "contact@snehasadan.org" }
     });
 
-    const graceMeadows = new Orphanage({
-      name: "Grace Meadows Home",
-      description: "Grace Meadows Home is dedicated to nurturing infants and toddler growth. We focus heavily on nutrition, early childhood support, and community involvement.",
-      address: "12, 100 Feet Rd, Indiranagar",
+    const sosVillage = new Orphanage({
+      name: "SOS Children's Village Bengaluru",
+      description: "Part of the global SOS Children's Villages network, providing loving family environments where orphaned children grow with SOS mothers, formal education, and holistic development.",
+      address: "104, Bommenahalli, Mandur Post, Off Old Madras Road",
       city: "Bengaluru",
-      location: { lat: 12.9716, lng: 77.6412 },
+      location: { lat: 13.0645, lng: 77.7289 },
       photos: [
-        "https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=800",
+        "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800",
         "https://images.unsplash.com/photo-1482066006752-ee31e72e1d78?w=800"
       ],
       needs: [
-        { item: "Infant Baby Formula", quantity: "30 tins", priority: "high" },
-        { item: "Diapers (Medium size)", quantity: "100 packs", priority: "high" },
-        { item: "Kindergarten Toys", quantity: "25 boxes", priority: "medium" }
+        { item: "Infant Milk Powder", quantity: "30 tins", priority: "high" },
+        { item: "School Sweaters", quantity: "60 pcs", priority: "high" },
+        { item: "Learning Tablets", quantity: "10 units", priority: "medium" }
       ],
-      capacity: 40,
-      currentChildren: 2,
+      capacity: 180,
+      currentChildren: 142,
       adminId: admin2._id,
       isApproved: true,
-      contact: { phone: "+91 80 4125 5678", email: "grace.meadows@hopenest.org" }
+      contact: { phone: "+91 80 2847 4333", email: "bengaluru@soscvindia.org" }
     });
 
-    // Create an unapproved orphanage for superAdmin demonstration
-    const hopefulHearts = new Orphanage({
-      name: "Hopeful Hearts Shelter",
-      description: "A newly founded home seeking verification to receive donations for under-privileged teenagers.",
-      address: "Sector 15, Vashi",
-      city: "Navi Mumbai",
-      location: { lat: 19.0330, lng: 73.0297 },
-      photos: ["https://images.unsplash.com/photo-1464998857633-50e59fbf2fe6?w=800"],
-      needs: [{ item: "Study desks", quantity: "10 units", priority: "high" }],
-      capacity: 25,
-      currentChildren: 0,
-      adminId: admin1._id, // reuse admin1
-      isApproved: false,
-      contact: { phone: "+91 22 2789 9876", email: "vashi.hearts@hopenest.org" }
+    const udayanCare = new Orphanage({
+      name: "Udayan Care (Udayan Ghar)",
+      description: "Established in 1994, Udayan Care operates long-term residential homes (Ghar) for orphaned and at-risk children with specialized mental health support, life skills, and higher education.",
+      address: "19/12-A, Kalkaji Extension",
+      city: "Delhi",
+      location: { lat: 28.5355, lng: 77.2610 },
+      photos: ["https://images.unsplash.com/photo-1542810634-71277d95dcbb?w=800"],
+      needs: [
+        { item: "Nutrition & Multivitamins", quantity: "80 bottles", priority: "high" },
+        { item: "School Stationery Sets", quantity: "100 sets", priority: "medium" }
+      ],
+      capacity: 120,
+      currentChildren: 98,
+      adminId: admin1._id,
+      isApproved: true,
+      contact: { phone: "+91 11 4654 8105", email: "info@udayancare.org" }
     });
 
-    await sunshineHaven.save();
-    await graceMeadows.save();
-    await hopefulHearts.save();
+    await snehasadan.save();
+    await sosVillage.save();
+    await udayanCare.save();
     console.log("Orphanages seeded successfully.");
 
     // 3. Create Children
@@ -153,8 +155,8 @@ const seedDatabase = async () => {
       age: 6,
       gender: "male",
       photo: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=500",
-      story: "Aarav is an artistic soul. He can spend hours with crayons and sketches. He was found at a train station in 2022 and has since blossomed into Sunshine Haven's resident little artist, wishing to design animated cartoon movies when he grows up.",
-      orphanageId: sunshineHaven._id,
+      story: "Aarav is an artistic soul. He can spend hours with crayons and sketches. He was found at a train station in 2022 and has since blossomed into Snehasadan's resident little artist, wishing to design animated cartoon movies when he grows up.",
+      orphanageId: snehasadan._id,
       sponsorStatus: "available",
       adoptionStatus: "available"
     });
@@ -165,7 +167,7 @@ const seedDatabase = async () => {
       gender: "female",
       photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=500",
       story: "Diya has a charming smile and loves running track games. Her parents were lost in a natural disaster, but her resilient heart dreams of competing in the Olympics. She's incredibly outgoing and excels at math.",
-      orphanageId: sunshineHaven._id,
+      orphanageId: snehasadan._id,
       sponsorStatus: "sponsored",
       adoptionStatus: "available",
       sponsoredBy: donor._id
@@ -176,8 +178,8 @@ const seedDatabase = async () => {
       age: 4,
       gender: "male",
       photo: "https://images.unsplash.com/photo-1484862149534-1127a61e0971?w=500",
-      story: "Liam is curious, gentle, and loves puzzles. He was brought to Grace Meadows as a toddler. He is fascinated by mechanical blocks and builds elaborate mini castles. He brings laughter to everyone in the home.",
-      orphanageId: graceMeadows._id,
+      story: "Liam is curious, gentle, and loves puzzles. He was brought to SOS Children's Village as a toddler. He is fascinated by mechanical blocks and builds elaborate mini castles. He brings laughter to everyone in the home.",
+      orphanageId: sosVillage._id,
       sponsorStatus: "available",
       adoptionStatus: "available"
     });
@@ -188,7 +190,7 @@ const seedDatabase = async () => {
       gender: "female",
       photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=500",
       story: "Ananya is a reading enthusiast. She reads everything from science fiction to encyclopedias. Her dream is to become an astrophysicist and fly into outer space. She hopes to find a loving family who supports her reading passions.",
-      orphanageId: graceMeadows._id,
+      orphanageId: udayanCare._id,
       sponsorStatus: "available",
       adoptionStatus: "inquired"
     });
@@ -215,7 +217,7 @@ const seedDatabase = async () => {
     console.log("Seeding sample donation logs...");
     const donation1 = new Donation({
       donorId: donor._id,
-      orphanageId: sunshineHaven._id,
+      orphanageId: snehasadan._id,
       type: "money",
       amount: 5000,
       message: "Keep up the amazing work! For books and painting items.",
@@ -225,7 +227,7 @@ const seedDatabase = async () => {
 
     const donation2 = new Donation({
       donorId: donor._id,
-      orphanageId: graceMeadows._id,
+      orphanageId: sosVillage._id,
       type: "food",
       quantity: "15 tins of infant formula",
       message: "Hope this helps the toddlers.",
@@ -240,7 +242,7 @@ const seedDatabase = async () => {
     console.log("Seeding sample volunteer bookings...");
     const volunteer1 = new Volunteer({
       userId: donor._id,
-      orphanageId: sunshineHaven._id,
+      orphanageId: snehasadan._id,
       visitDate: new Date(Date.now() + 1000 * 60 * 60 * 24 * 5), // in 5 days
       reason: "I would love to teach drawing classes to the children on the weekend.",
       status: "approved",
@@ -249,7 +251,7 @@ const seedDatabase = async () => {
 
     const volunteer2 = new Volunteer({
       userId: donor._id,
-      orphanageId: graceMeadows._id,
+      orphanageId: sosVillage._id,
       visitDate: new Date(Date.now() + 1000 * 60 * 60 * 24 * 9), // in 9 days
       reason: "Looking to spend my afternoon playing toddler games with the kids.",
       status: "pending"

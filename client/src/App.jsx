@@ -7,6 +7,7 @@ import { useAuth } from './hooks/useAuth';
 // Components
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import AIAssistantWidget from './components/AIAssistantWidget';
 
 // Pages
 import Home from './pages/Home';
@@ -37,9 +38,17 @@ const PrivateRoute = ({ children, allowedRoles }) => {
     return <Navigate to="/auth" replace />;
   }
 
-  if (allowedRoles && !allowedRoles.includes(user.role)) {
-    // If not authorized for admin, redirect to normal dashboard
-    return <Navigate to={user.role === 'public' ? '/dashboard' : '/admin'} replace />;
+  if (allowedRoles && allowedRoles.length > 0) {
+    const normalizeRole = (r) => (r || '').toLowerCase().replace(/[^a-z]/g, '');
+    const userRoleNorm = normalizeRole(user.role);
+    const allowedNorm = allowedRoles.map(normalizeRole);
+
+    const isMatch = allowedNorm.includes(userRoleNorm) ||
+      (userRoleNorm.includes('admin') && allowedNorm.some(r => r.includes('admin')));
+
+    if (!isMatch) {
+      return <Navigate to={userRoleNorm === 'public' ? '/dashboard' : '/admin'} replace />;
+    }
   }
 
   return children;
@@ -92,7 +101,7 @@ const AppContent = () => {
             <Route 
               path="/admin" 
               element={
-                <PrivateRoute allowedRoles={['orphanageAdmin', 'superAdmin']}>
+                <PrivateRoute allowedRoles={['orphanageAdmin', 'orphanage_admin', 'superAdmin', 'super_admin', 'admin']}>
                   <AdminDashboard />
                 </PrivateRoute>
               } 
@@ -104,6 +113,7 @@ const AppContent = () => {
         </main>
 
         <Footer />
+        <AIAssistantWidget />
       </div>
     </Router>
   );

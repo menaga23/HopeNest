@@ -264,25 +264,6 @@ const Auth = () => {
             {loading ? 'Processing...' : isLogin ? 'Sign In' : 'Sign Up'}
           </button>
         </form>
-
-        {/* Demo Accounts Info */}
-        {isLogin && (
-          <div className="mt-8 pt-6 border-t border-hn-secondary/35 dark:border-hn-dark/30 text-left">
-            <span className="text-[11px] font-bold text-hn-primary uppercase tracking-wider block mb-2">
-              💡 Seeded Test Accounts (Password: password123)
-            </span>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-hn-dark/70 dark:text-hn-secondary/75">
-              <div>
-                <p className="font-semibold text-hn-dark dark:text-hn-white">Donor / Volunteer:</p>
-                <p className="font-mono">donor@hopenest.org</p>
-              </div>
-              <div>
-                <p className="font-semibold text-hn-dark dark:text-hn-white">Orphanage Admin:</p>
-                <p className="font-mono">admin@hopenest.org</p>
-              </div>
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );

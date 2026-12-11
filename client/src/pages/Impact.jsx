@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import API from '../utils/api';
 import { io } from 'socket.io-client';
-import { Coins, Heart, Users, Utensils, Download, Radio, ShieldCheck } from 'lucide-react';
+import { Coins, Heart, Users, Utensils, Download, Radio, ShieldCheck, FileText } from 'lucide-react';
 
 const Impact = () => {
   const [stats, setStats] = useState({
@@ -26,7 +26,9 @@ const Impact = () => {
     const fetchStats = async () => {
       try {
         const response = await API.get('/impact');
-        setStats(response.data);
+        if (response.data && typeof response.data === 'object') {
+          setStats(prev => ({ ...prev, ...response.data }));
+        }
       } catch (err) {
         console.error("Failed to load impact stats:", err);
       } finally {
@@ -75,7 +77,8 @@ const Impact = () => {
   };
 
   const getPercentage = () => {
-    return Math.min(Math.round((stats.totalFunds / FUND_GOAL) * 100), 100);
+    const funds = stats?.totalFunds || 0;
+    return Math.min(Math.round((funds / FUND_GOAL) * 100), 100);
   };
 
   const formatActivityText = (act) => {
@@ -160,7 +163,7 @@ const Impact = () => {
               </div>
               <div>
                 <span className="text-xs text-hn-dark/50 dark:text-hn-secondary/50 block font-medium uppercase">Funds Raised</span>
-                <span className="text-xl sm:text-2xl font-bold text-hn-dark dark:text-hn-white">₹{stats.totalFunds.toLocaleString()}</span>
+                <span className="text-xl sm:text-2xl font-bold text-hn-dark dark:text-hn-white">₹{(stats?.totalFunds || 0).toLocaleString()}</span>
               </div>
             </div>
 
@@ -170,7 +173,7 @@ const Impact = () => {
               </div>
               <div>
                 <span className="text-xs text-hn-dark/50 dark:text-hn-secondary/50 block font-medium uppercase">Meals Supplied</span>
-                <span className="text-xl sm:text-2xl font-bold text-hn-dark dark:text-hn-white">{stats.totalMeals.toLocaleString()}+</span>
+                <span className="text-xl sm:text-2xl font-bold text-hn-dark dark:text-hn-white">{(stats?.totalMeals || 0).toLocaleString()}+</span>
               </div>
             </div>
 
@@ -180,7 +183,7 @@ const Impact = () => {
               </div>
               <div>
                 <span className="text-xs text-hn-dark/50 dark:text-hn-secondary/50 block font-medium uppercase">Volunteers Approved</span>
-                <span className="text-xl sm:text-2xl font-bold text-hn-dark dark:text-hn-white">{stats.totalVolunteers}</span>
+                <span className="text-xl sm:text-2xl font-bold text-hn-dark dark:text-hn-white">{stats?.totalVolunteers || 0}</span>
               </div>
             </div>
 
@@ -190,7 +193,7 @@ const Impact = () => {
               </div>
               <div>
                 <span className="text-xs text-hn-dark/50 dark:text-hn-secondary/50 block font-medium uppercase">Kids Sponsored</span>
-                <span className="text-xl sm:text-2xl font-bold text-hn-dark dark:text-hn-white">{stats.totalSponsored}</span>
+                <span className="text-xl sm:text-2xl font-bold text-hn-dark dark:text-hn-white">{stats?.totalSponsored || 0}</span>
               </div>
             </div>
           </div>
@@ -215,7 +218,7 @@ const Impact = () => {
                 />
               </div>
               <div className="flex justify-between text-xs font-semibold text-hn-dark dark:text-hn-white">
-                <span>Raised: ₹{stats.totalFunds.toLocaleString()}</span>
+                <span>Raised: ₹{(stats?.totalFunds || 0).toLocaleString()}</span>
                 <span>Target: ₹{FUND_GOAL.toLocaleString()}</span>
               </div>
             </div>

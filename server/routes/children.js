@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const mongoose = require('mongoose');
 const Child = require('../models/Child');
 const Orphanage = require('../models/Orphanage');
 const { auth, requireRole } = require('../middleware/auth');
@@ -12,7 +13,11 @@ router.get('/', async (req, res) => {
     let query = {};
 
     if (orphanageId) {
-      query.orphanageId = orphanageId;
+      if (mongoose.Types.ObjectId.isValid(orphanageId)) {
+        query.orphanageId = orphanageId;
+      } else {
+        return res.json([]);
+      }
     }
     if (sponsorStatus) {
       query.sponsorStatus = sponsorStatus;

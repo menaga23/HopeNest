@@ -3,6 +3,7 @@ import { useSearchParams, useNavigate } from 'react-router-dom';
 import API from '../utils/api';
 import { useAuth } from '../hooks/useAuth';
 import { CheckCircle2, ChevronRight, FileText, Home as HomeIcon, Award, MessageSquare, ArrowRight } from 'lucide-react';
+import { PAN_INDIA_CHILDREN } from '../data/panIndiaChildren';
 
 const Adoption = () => {
   const { user } = useAuth();
@@ -31,10 +32,16 @@ const Adoption = () => {
     const fetchChildren = async () => {
       try {
         const response = await API.get('/children?adoptionStatus=available');
-        setChildren(response.data);
+        if (response.data && response.data.length > 0) {
+          setChildren(response.data);
+        } else {
+          setChildren(PAN_INDIA_CHILDREN.filter(c => c.adoptionStatus === 'available'));
+        }
         if (queryChildId) setSelectedChildId(queryChildId);
       } catch (err) {
-        console.error("Failed to load adoptable children:", err);
+        console.error("Failed to load adoptable children, using fallback:", err);
+        setChildren(PAN_INDIA_CHILDREN.filter(c => c.adoptionStatus === 'available'));
+        if (queryChildId) setSelectedChildId(queryChildId);
       } finally {
         setLoading(false);
       }

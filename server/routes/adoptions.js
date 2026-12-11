@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const mongoose = require('mongoose');
 const Adoption = require('../models/Adoption');
 const Child = require('../models/Child');
 const Orphanage = require('../models/Orphanage');
@@ -100,6 +101,9 @@ router.get('/my', auth, async (req, res) => {
 // @desc    Retrieve adoption inquiries for children in an orphanage (Orphanage Admins only)
 router.get('/orphanage/:id', auth, async (req, res) => {
   try {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      return res.json([]);
+    }
     const orphanage = await Orphanage.findById(req.params.id);
     if (!orphanage) {
       return res.status(404).json({ error: "Orphanage not found." });

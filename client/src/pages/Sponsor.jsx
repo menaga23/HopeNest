@@ -4,6 +4,7 @@ import API from '../utils/api';
 import { useAuth } from '../hooks/useAuth';
 import confetti from 'canvas-confetti';
 import { Heart, CheckCircle2, ShieldCheck, ArrowRight, X } from 'lucide-react';
+import { PAN_INDIA_CHILDREN } from '../data/panIndiaChildren';
 
 const Sponsor = () => {
   const { user } = useAuth();
@@ -26,10 +27,16 @@ const Sponsor = () => {
     const fetchChildren = async () => {
       try {
         const response = await API.get('/children?sponsorStatus=available');
-        setChildren(response.data);
+        if (response.data && response.data.length > 0) {
+          setChildren(response.data);
+        } else {
+          setChildren(PAN_INDIA_CHILDREN.filter(c => c.sponsorStatus === 'available'));
+        }
         if (queryChildId) setSelectedChildId(queryChildId);
       } catch (err) {
-        console.error("Failed to load sponsorable children list:", err);
+        console.error("Failed to load sponsorable children list, using fallback:", err);
+        setChildren(PAN_INDIA_CHILDREN.filter(c => c.sponsorStatus === 'available'));
+        if (queryChildId) setSelectedChildId(queryChildId);
       } finally {
         setLoading(false);
       }

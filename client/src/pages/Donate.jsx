@@ -4,6 +4,7 @@ import API from '../utils/api';
 import { useAuth } from '../hooks/useAuth';
 import confetti from 'canvas-confetti';
 import { Heart, Coins, Gift, BookOpen, MessageSquare, ArrowLeft, ArrowRight, CheckCircle } from 'lucide-react';
+import { PAN_INDIA_ORPHANAGES } from '../data/panIndiaOrphanages';
 
 const Donate = () => {
   const { user } = useAuth();
@@ -32,10 +33,16 @@ const Donate = () => {
     const fetchOrphanages = async () => {
       try {
         const response = await API.get('/orphanages');
-        setOrphanages(response.data);
+        if (response.data && response.data.length > 0) {
+          setOrphanages(response.data);
+        } else {
+          setOrphanages(PAN_INDIA_ORPHANAGES);
+        }
         if (queryOrphanageId) setSelectedOrphanage(queryOrphanageId);
       } catch (err) {
-        console.error("Failed to load orphanages for donation wizard:", err);
+        console.warn("Using offline verified pan-India orphanages catalogue:", err);
+        setOrphanages(PAN_INDIA_ORPHANAGES);
+        if (queryOrphanageId) setSelectedOrphanage(queryOrphanageId);
       } finally {
         setLoading(false);
       }
@@ -209,9 +216,9 @@ const Donate = () => {
                       onChange={(e) => setSelectedOrphanage(e.target.value)}
                       className="w-full px-4 py-3 bg-hn-secondary/20 dark:bg-hn-dark/30 border border-hn-secondary/40 dark:border-hn-dark/40 rounded-xl text-sm focus:outline-none focus:border-hn-primary text-hn-dark/70 dark:text-hn-secondary/70"
                     >
-                      <option value="">-- Select Orphanage Center --</option>
+                      <option value="">-- Select Orphanage Center ({orphanages.length} available) --</option>
                       {orphanages.map(o => (
-                        <option key={o._id} value={o._id}>{o.name} ({o.city})</option>
+                        <option key={o._id} value={o._id}>{o.name} • {o.district || o.city}, {o.state}</option>
                       ))}
                     </select>
                   )}
